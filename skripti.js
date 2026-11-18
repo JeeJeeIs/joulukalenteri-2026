@@ -11,5 +11,9 @@ const paivat = [
 ];
 
 for (const x of paivat) {
+  const newBox = document.createElement("h1");
+  newBox.innerHTML = x.day + " " + x.challenge;
+
+  tree.appendChild(newBox);
   console.log(x.day);
 }
