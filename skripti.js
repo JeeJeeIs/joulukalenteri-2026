@@ -1,3 +1,4 @@
+const today = new Date().getDate();
 const tree = document.getElementById("tree");
 const paivat = [
   {
@@ -6,7 +7,7 @@ const paivat = [
   },
   {
     day: 2,
-    challenge: ""Käy iltakävelyllä ja etsi kolme eriväristä jouluvaloa.",
+    challenge: "Käy iltakävelyllä ja etsi kolme eriväristä jouluvaloa.",
   },
 ];
 paivat.push(
@@ -39,4 +40,13 @@ for (const x of paivat) {
 
   tree.appendChild(newBox);
   console.log(x.day);
+
+  newBox.addEventListener("click", () => {
+  if (x.day > today) {
+    return;
+  }
+
+  newBox.classList.add("opened");
+  alert(x.challenge);
+});
 }
