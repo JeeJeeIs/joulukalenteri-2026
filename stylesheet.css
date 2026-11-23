@@ -1,1 +1,61 @@
-
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #10251c, #1c3d2c);
+    color: white;
+    min-height: 100vh;
+    text-align: center;
+    padding: 30px 15px;
+}
+h1 {
+    color: #e8c76a;
+    font-size: 40px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 5px #000;
+}
+p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #f1e9d2;
+}
+#tree {
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid #d4af37;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+#tree button {
+    aspect-ratio: 1 / 1;
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #b52b36, #761b25);
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+#tree button:hover {
+    background: linear-gradient(145deg, #e8c76a, #c49b35);
+    color: #173526;
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #e8c76a;
+}
+#tree button.opened {
+    background: #d4af37;
+    color: #173526;
+    border-color: white;
+}
