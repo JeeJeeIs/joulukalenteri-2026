@@ -6,37 +6,90 @@ const paivat = [
   },
   {
     day: 2,
-    challenge: ""Käy iltakävelyllä ja etsi kolme eriväristä jouluvaloa.",
+    challenge: "Käy iltakävelyllä ja etsi kolme eriväristä jouluvaloa.",
   },
-];
-paivat.push(
   { day: 3, challenge: "Käy pulkkailemassa kaverin tai perheen kanssa." },
   { day: 4, challenge: "leivo joulutorttuja" },
   { day: 5, challenge: "Koristele pipari." },
   { day: 6, challenge: "käy laskettelemassa." },
   { day: 7, challenge: "Käy hiihtämässä" },
-  { day: 8, challenge: "Leikkaa paperista lumihiutale ja ripusta se ikkunaan." },
+  {
+    day: 8,
+    challenge: "Leikkaa paperista lumihiutale ja ripusta se ikkunaan.",
+  },
   { day: 9, challenge: "Käy joulumarkkinoilla" },
-  { day: 10, challenge: "lue joulusatu tai pyydä jotakuta lukemaan se sinulle." },
+  {
+    day: 10,
+    challenge: "lue joulusatu tai pyydä jotakuta lukemaan se sinulle.",
+  },
   { day: 11, challenge: "Rakenna lumiukko." },
   { day: 12, challenge: "Pidä kaakaohetki." },
   { day: 13, challenge: "kuuntele kokopäivänä pelkästään joululaulua." },
-  { day: 14, challenge: "Käy luistelemassa luistelukentällä kaverin tai perheen kanssa." },
+  {
+    day: 14,
+    challenge: "Käy luistelemassa luistelukentällä kaverin tai perheen kanssa.",
+  },
   { day: 15, challenge: "Tee joulukortti ihmiselle, jonka haluat yllättää." },
-  { day: 16, challenge: "Lähde ulos etsimään eläinten jälkiä. Tunnistatko, kuka paikalla kävi?" },
-  { day: 17, challenge: "Katso jouluinen elokuva tai piirretty yhdessä jonkun kanssa." },
+  {
+    day: 16,
+    challenge:
+      "Lähde ulos etsimään eläinten jälkiä. Tunnistatko, kuka paikalla kävi?",
+  },
+  {
+    day: 17,
+    challenge: "Katso jouluinen elokuva tai piirretty yhdessä jonkun kanssa.",
+  },
   { day: 18, challenge: "Askartele kuusenkoriste paperista." },
   { day: 19, challenge: "Tee lumienkeli ." },
   { day: 20, challenge: "Rakenna lumilinna." },
-  { day: 21, challenge: "Leiki tonttupiiloa. Piilota pehmolelu ja anna muille vihjeitä sen löytämiseen." },
+  {
+    day: 21,
+    challenge:
+      "Leiki tonttupiiloa. Piilota pehmolelu ja anna muille vihjeitä sen löytämiseen.",
+  },
   { day: 22, challenge: "juo glögiä." },
   { day: 23, challenge: "rakenna piparitalo." },
-  { day: 24, challenge: "Toivota jollekulle hyvää joulua ja kerro yksi asia, josta pidät hänessä." }
-);
-for (const x of paivat) {
-  const newBox = document.createElement("h1");
-  newBox.innerHTML = x.day + " " + x.challenge;
+  {
+    day: 24,
+    challenge:
+      "Toivota jollekulle hyvää joulua ja kerro yksi asia, josta pidät hänessä.",
+  },
+];
 
-  tree.appendChild(newBox);
-  console.log(x.day);
+const haaste = document.getElementById("haaste");
+
+let rivi = null;
+let rivinKoko = 0;
+
+for (const x of paivat) {
+  // Päivät 1–21 muodostavat kuusen (rivit 1, 2, 3, 4, 5, 6), päivät 22–24 rungon
+  const runko = x.day > 21;
+  const uusiRivi =
+    rivi === null ||
+    (!runko && rivi.children.length === rivinKoko) ||
+    x.day === 22;
+
+  if (uusiRivi) {
+    rivi = document.createElement("div");
+    rivi.classList.add("rivi");
+    if (runko) {
+      rivi.classList.add("runko");
+    }
+    tree.appendChild(rivi);
+    rivinKoko++;
+  }
+
+  const newBox = document.createElement("div");
+  const text1 = document.createElement("h1");
+
+  text1.innerHTML = x.day;
+
+  newBox.appendChild(text1);
+  newBox.classList.add("luukku");
+  rivi.appendChild(newBox);
+
+  newBox.addEventListener("click", () => {
+    newBox.classList.add("opened");
+    haaste.innerHTML = x.day + ". joulukuuta: " + x.challenge;
+  });
 }
