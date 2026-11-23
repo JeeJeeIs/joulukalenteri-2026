@@ -87,6 +87,9 @@ for (const x of paivat) {
 
   newBox.appendChild(text1);
   newBox.classList.add("luukku");
+  if (x.day === 1) {
+    newBox.classList.add("tahti");
+  }
   rivi.appendChild(newBox);
 
   newBox.addEventListener("click", () => {
