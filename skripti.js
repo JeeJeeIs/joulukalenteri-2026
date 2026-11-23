@@ -1,3 +1,4 @@
+const today = new Date().getDate();
 const tree = document.getElementById("tree");
 const paivat = [
   {
@@ -89,6 +90,9 @@ for (const x of paivat) {
   rivi.appendChild(newBox);
 
   newBox.addEventListener("click", () => {
+    if (x.day > today) {
+      return;
+    }
     newBox.classList.add("opened");
     haaste.innerHTML = x.day + ". joulukuuta: " + x.challenge;
   });
