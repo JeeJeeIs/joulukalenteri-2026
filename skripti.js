@@ -1,6 +1,8 @@
 const today = new Date().getDate();
 const tree = document.getElementById("tree");
+
 let avattuja = 0;
+
 const paivat = [
   {
     day: 1,
@@ -109,5 +111,6 @@ for (const x of paivat) {
   document.getElementById("counter").textContent =
     `${avattuja} / 24 LUUKKUA AVATTU`;
 
-  haaste.innerHTML = x.day + ". joulukuuta: " + x.challenge;
-});
+   haaste.innerHTML = x.day + ". joulukuuta: " + x.challenge;
+  });
+}
