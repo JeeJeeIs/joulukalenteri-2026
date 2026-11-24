@@ -81,3 +81,33 @@ p {
   margin-top: 30px;
   font-size: clamp(16px, 3vw, 22px);
 }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    max-width: 900px;
+    margin: 0 auto 20px auto;
+    padding: 15px 25px;
+
+    background: rgba(255,255,255,0.08);
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+}
+
+.topbar-right {
+    font-size: 18px;
+    font-weight: bold;
+    color: #d4af37;
+}
+
+.year {
+    margin: 0;
+    color: #d4af37;
+    font-size: 14px;
+}
+
+.greeting {
+    color: #f1e9d2;
+    margin-bottom: 25px;
+}
