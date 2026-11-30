@@ -1,4 +1,6 @@
-const today = new Date().getDate();
+// Esimerkki: teeskennellään, että tänään on 20. päivä.
+// Oikea päivä: const today = new Date().getDate();
+const today = 20;
 const tree = document.getElementById("tree");
 
 let avattuja = 0;
@@ -92,6 +94,9 @@ for (const x of paivat) {
   newBox.classList.add("luukku");
   if (x.day === 1) {
     newBox.classList.add("tahti");
+  }
+  if (x.day === today) {
+    newBox.classList.add("tanaan");
   }
   rivi.appendChild(newBox);
 

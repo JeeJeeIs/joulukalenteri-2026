@@ -72,6 +72,10 @@ p {
 #tree .runko .luukku {
   background: linear-gradient(145deg, #7a4a2a, #4e2d17);
 }
+#tree .luukku.tanaan {
+  border-color: #fff6c9;
+  box-shadow: 0 0 18px 6px rgba(232, 199, 106, 0.85);
+}
 
 #tree .luukku > h1 {
   font-size: clamp(16px, 5vw, 32px);
