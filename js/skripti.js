@@ -62,7 +62,20 @@ const paivat = [
   },
 ];
 
-const haaste = document.getElementById("haaste");
+const modal = document.getElementById("modal");
+const modalPaiva = document.getElementById("modal-paiva");
+const modalHaaste = document.getElementById("modal-haaste");
+
+document.getElementById("modal-sulje").addEventListener("click", () => {
+  modal.close();
+});
+
+// Sulje modal myös klikkaamalla sen ulkopuolelle (tummennettu tausta)
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) {
+    modal.close();
+  }
+});
 
 let rivi = null;
 let rivinKoko = 0;
@@ -101,21 +114,20 @@ for (const x of paivat) {
   rivi.appendChild(newBox);
 
   newBox.addEventListener("click", () => {
-  if (x.day > today) {
-    return;
-  }
+    if (x.day > today) {
+      return;
+    }
 
-  if (newBox.classList.contains("opened")) {
-    return;
-  }
+    // Laske luukku avatuksi vain ensimmäisellä kerralla
+    if (!newBox.classList.contains("opened")) {
+      newBox.classList.add("opened");
+      avattuja++;
+      document.getElementById("counter").textContent =
+        `${avattuja} / 24 LUUKKUA AVATTU`;
+    }
 
-  newBox.classList.add("opened");
-
-  avattuja++;
-
-  document.getElementById("counter").textContent =
-    `${avattuja} / 24 LUUKKUA AVATTU`;
-
-   haaste.innerHTML = x.day + ". joulukuuta: " + x.challenge;
+    modalPaiva.textContent = x.day + ". joulukuuta";
+    modalHaaste.textContent = x.challenge;
+    modal.showModal();
   });
 }

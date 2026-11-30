@@ -81,9 +81,43 @@ p {
   font-size: clamp(16px, 5vw, 32px);
 }
 
-#haaste {
-  margin-top: 30px;
-  font-size: clamp(16px, 3vw, 22px);
+#modal {
+  margin: auto;
+  padding: 0;
+  width: 90%;
+  max-width: 420px;
+
+  background: linear-gradient(180deg, #1c3d2c, #10251c);
+  color: white;
+  border: 2px solid #d4af37;
+  border-radius: 20px;
+}
+#modal::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+.modal-sisalto {
+  padding: 30px 25px;
+}
+#modal-paiva {
+  color: #d4af37;
+  margin-bottom: 15px;
+}
+#modal-haaste {
+  font-size: clamp(16px, 3vw, 20px);
+  margin-bottom: 25px;
+}
+#modal-sulje {
+  padding: 10px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #173526;
+  background: #d4af37;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#modal-sulje:hover {
+  background: #e8c76a;
 }
 .topbar {
     display: flex;
